@@ -8,6 +8,8 @@
 solve :: () {
 	set_build_options_dc(.{do_output=false});
 
+	start_time := current_time_monotonic();
+
 	input_string, success := read_entire_file("input.txt");
 	if !success {
 		print("Couldn't load input!\n");
@@ -27,7 +29,10 @@ solve :: () {
 		print("%\n", position);
 	}
 
-	print("Time to solve the map!\n");
+	end_time := current_time_monotonic();
+	time_taken := to_float64_seconds(end_time) - to_float64_seconds(start_time);
+
+	print("Time to solve: (%)\n", formatFloat(time_taken, trailing_width = 6, zero_removal = .NO));
 }
 
 Vector2 :: struct {
